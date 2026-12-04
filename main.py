@@ -60,9 +60,8 @@ mode = st.sidebar.selectbox("Choose processing mode:", [None, "Image Mode (High 
 with st.sidebar:
     st.divider() # خط فاصل
     if st.button("🔄 Reset Everything (نقطة الصفر)"):
-        # 1. نمسح كل البيانات المتخزنة في الذاكرة
-        st.session_state.clear()
-        # 2. نجبر البرنامج إنه يعيد تحميل نفسه كأنه لسه مفتوح حالا
+        # 1. نمسح كل البيانات المتخزنة في الذاكرة st.session_state.clear()
+       
         st.rerun()
 file =  st.file_uploader("Upload file", type=["pdf"]) 
 # --- كود اختيار الصفحة (يوضع هنا) ---
@@ -74,10 +73,10 @@ if file:
     st.sidebar.subheader("إعدادات الصفحات")
     page_selection_mode = st.sidebar.radio(
         "اختر طريقة معالجة الصفحات:",
-        [ "صفحة عشوائية","صفحة محددة يدويا"]
+        [ "صفحة محددة يدويًا", "صفحة عشوائية 🎲"]
     )
-    num_questions = st.slider("Number of questions", min_value=1, max_value=20, value=5)
-    difficulty = st.selectbox("Difficulty level", ("easy", "medium", "hard"))
+    num_questions =st.slider("Number of questions", min_value=1, max_value=20, value=5)
+    difficulty =st.selectbox("Difficulty level", ("سهل", "متوسط", "صعب"))
     st.markdown("---")
     if st.button("Refresh"):
         st.session_state.clear()
@@ -98,12 +97,3 @@ if file:
          processing_text(file, page_selection_mode, selected_page,num_questions,difficulty)
     else :
       st.error("please select an mode from sidebar ")      
-
-        
-
-
-
-
-
-
-
