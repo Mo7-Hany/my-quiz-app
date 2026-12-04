@@ -6,7 +6,7 @@ from google.genai import types
 import random
 
 def processing_image(file,mode_selection, manual_page_num,num_questions,difficulty):
-    api_key ="AQ.Ab8RN6IUjQh4DWpd1W9bych4d4nhfb7n3RiiH6zyYIADCRKeug"
+    api_key ="AQ.Ab8RN6IBb3MReYLd2rCsF_I643hxXDnE-kGDKDQbR8u9ludUAg"
     client = genai.Client(api_key=api_key)
 
     if file is not None:
