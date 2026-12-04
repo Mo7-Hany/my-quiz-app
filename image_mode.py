@@ -5,10 +5,9 @@ import json
 from google.genai import types 
 import random
 
-def processing_image(file,mode_selection,manual_page_num,num_questions,difficulty):
-    api_key =   st.secrets["api_key"]
-                     
-    client = genai.Client(api_key= api_key)
+def processing_image(file,mode_selection, manual_page_num,num_questions,difficulty):
+    api_key ="AIzaSyByeG3UKg69KoMFqNMlHfwbeDLybyRgdis"
+    client = genai.Client(api_key=api_key)
 
     if file is not None:
         # قراءة الملف وتحويله لصور (كما في كودك)
@@ -18,12 +17,12 @@ def processing_image(file,mode_selection,manual_page_num,num_questions,difficult
           total_pages = len(pdf)
         
         # 1. حدد الصفحة المطلوبة أولاً
-          if mode_selection == "صفحة عشوائية":
+          if mode_selection == "صفحة عشوائية 🎲":
             target = random.randint(0, total_pages - 1)
           elif mode_selection == "صفحة محددة يدويًا":
             target = min(manual_page_num, total_pages) - 1
           else:
-            st.error("please select page from sidebar ")
+            target = 0
             
         # 2. الآن استخرج "كائن الصفحة" ثم حوله لصور (هنا الحل)
           page_obj = pdf[target] 
@@ -60,22 +59,17 @@ def processing_image(file,mode_selection,manual_page_num,num_questions,difficult
             with st.spinner("جاري توليد الأسئلة من جيميني..."):
                try:
                  response = client.models.generate_content(
-                    model="gemini-2.5-flash", 
+                    model="gemini-2.5-flash-lite", 
                     contents=[
                         my_prompt,
                         types.Part.from_bytes(data=image_bytes, mime_type="image/png")
                     ],
-                    config = types.GenerateContentConfig(
-                             response_mime_type="application/json",
-                               # response_json_schema=Question.model_json_schema(),  # أضف هذا لضمان JSON صالح
-                             temperature=0.2,   # أو أي إعدادات أخرى
-                    )
+                    config={"response_mime_type": "application/json"}
                 )
                 # تخزين الأسئلة في الذاكرة للأبد
                 
                except: 
                  st.error("تأكد من اتصالك بالانترنت ") 
-                 st.stop()  
                 
                try :  
                  st.session_state["quiz_data1"] = json.loads(response.text)
@@ -118,14 +112,3 @@ def processing_image(file,mode_selection,manual_page_num,num_questions,difficult
               st.success("أداء جيد جداً! 👍")
             else:
               st.warning("محاولة جيدة، حاول مرة أخرى لتحسين درجتك. 💪")
-
-
-
-
-
-
-
-
-
-
-
