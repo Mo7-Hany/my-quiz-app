@@ -68,8 +68,9 @@ def processing_image(file,mode_selection, manual_page_num,num_questions,difficul
                 )
                 # تخزين الأسئلة في الذاكرة للأبد
                 
-               except: 
-                 st.error("تأكد من اتصالك بالانترنت ") 
+               except Exception as e:
+                  st.error(f"Gemini Error: {e}")
+                  return
                 
                try :  
                  st.session_state["quiz_data1"] = json.loads(response.text)
