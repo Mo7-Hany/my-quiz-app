@@ -12,7 +12,7 @@ def clean (text) :
       return(re.sub(pattern,"",text)) 
 
 def processing_text (file, mode_selection, manual_page_num,num_questions,difficulty):
-      api_key = st.secrets["api_key"]
+      api_key ="AIzaSyByeG3UKg69KoMFqNMlHfwbeDLybyRgdis"
       client = genai.Client(api_key=api_key)
       all_text = ""      
       if file is not None :
@@ -20,7 +20,7 @@ def processing_text (file, mode_selection, manual_page_num,num_questions,difficu
           total_pages = len(pdf.pages)
         
         # منطق اختيار النص بناءً على طلبك
-          if mode_selection == "صفحة عشوائية":
+          if mode_selection == "صفحة عشوائية 🎲":
             target = random.randint(0, total_pages - 1)
             pages_to_process = [pdf.pages[target]]
             st.info(f"تم اختيار الصفحة رقم {target + 1} عشوائياً")
@@ -110,14 +110,3 @@ def processing_text (file, mode_selection, manual_page_num,num_questions,difficu
               st.success("أداء جيد جداً! 👍")
             else:
               st.warning("محاولة جيدة، حاول مرة أخرى لتحسين درجتك. 💪")
-
-
-
-
-
-
-
-
-
-
-
